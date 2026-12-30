@@ -201,6 +201,31 @@ def quiz(b):
     return p.save()
 
 
+def retile(top, h, d, im, first, span, limit):
+    """A whole background: the image as tiles (pack of descriptor d, first = tile 0) and as map (header h, old place span)"""
+    b, w = top.b, im.width // 8
+    new, index, out = bytearray(first), {}, []
+    for i in range(w * im.height // 8):
+        x, y = i % w * 8, i // w * 8
+        t = bytearray(32)
+        for yy in range(8):
+            for xx in range(8):
+                c = im.getpixel((x + xx, y + yy))
+                for q, pl in enumerate((0, 1, 16, 17)):
+                    t[pl + 2 * yy] |= (c >> q & 1) << (7 - xx)
+        t = bytes(t)
+        if t not in index:
+            index[t] = len(new) // 32
+            new += t
+        out.append(index[t])
+    assert len(new) <= limit, "tiles run into the next pack"
+    top.store(d, gfx.pack(bytes(new)), len(new))
+    lo, hi = gfx.unstream([c & 255 for c in out]), gfx.unstream([c >> 8 for c in out])
+    at = span[0] if len(lo) + len(hi) <= span[3] - span[0] else top.room(lo + hi)
+    b[at:at + len(lo + hi)] = lo + hi
+    b[h:h + 4] = (at + 0x8000).to_bytes(2, "little") + (at + 0x8000 + len(lo)).to_bytes(2, "little")
+
+
 def cards(b, maps, descs):
     """The four grade cards, 192x128 each: (map header, pack descriptor) in the order beginner, middle, high, full marks"""
     top = Packs(b, {})
@@ -234,26 +259,7 @@ def cards(b, maps, descs):
             draw.rectangle((10, 40, 180, 88), fill=3)
             m = word("PERFECT!", ROUND, 36, 144, 34)
             stamp(im, m, 24, 47, 4, [(4, 4), (3, 3), (2, 2)])
-        new, index, out = bytearray(tiles[:32]), {}, []
-        for i in range(w * ht):
-            x, y = i % w * 8, i // w * 8
-            t = bytearray(32)
-            for yy in range(8):
-                for xx in range(8):
-                    c = im.getpixel((x + xx, y + yy))
-                    for q, pl in enumerate((0, 1, 16, 17)):
-                        t[pl + 2 * yy] |= (c >> q & 1) << (7 - xx)
-            t = bytes(t)
-            if t not in index:
-                index[t] = len(new) // 32
-                new += t
-            out.append(index[t])
-        assert len(new) <= 0x3000, "tiles run into the next pack"
-        top.store(d, gfx.pack(bytes(new)), len(new))
-        lo, hi = gfx.unstream([c & 255 for c in out]), gfx.unstream([c >> 8 for c in out])
-        at = span[0] if len(lo) + len(hi) <= span[3] - span[0] else top.room(lo + hi)
-        b[at:at + len(lo + hi)] = lo + hi
-        b[h:h + 4] = (at + 0x8000).to_bytes(2, "little") + (at + 0x8000 + len(lo)).to_bytes(2, "little")
+        retile(top, h, d, im, tiles[:32], span, 0x3000)
     return top.top
 
 
@@ -286,6 +292,27 @@ def the_end(b):
 END_CARD = 0x4416 * 2048 + 0x3C62   # the staff roll reads the same tiles, not packed, from the file in place of voice 000F
 
 
+def last_card(b):
+    """The card that stays after the readers' postcards: title, chapter name with "The End", maker"""
+    top, h, d = Packs(b, {}), 0x2DFE, 0x3A8C
+    w, ht, _, span = gfx.unmap(b, h)
+    im = Image.new("L", (w * 8, ht * 8))
+    for s, font, px, y, wide, high in (("NADIA", BRUSH, 60, 24, 136, 48), ("The Secret of Blue Water", ROUND, 16, 80, None, None),
+                                         ("The Mysterious Island", ROUND, 14, 112, None, None), ("The End", ROUND, 14, 136, None, None),
+                                         ("Created and produced by", ROUND, 11, 192, None, None), ("HUDSON SOFT", ROUND, 11, 208, None, None)):
+        m = word(s, font, px, wide, high)
+        im.paste(15, (128 - m.width // 2, y), m)
+    retile(top, h, d, im, bytes(32), span, 256 * 32)
+    return top.top
+
+
+def songs(b):
+    """The staff roll drew two song titles, in Latin letters and Japanese brackets, as sprites: blank, picEF.tsv prints them."""
+    p = Packs(b, {0x1581: 0x6000})
+    p.vram[0xC000:0xC7A0] = bytes(0x7A0)
+    return p.save()
+
+
 def apply(n, b):
     if n == 0x10:
         return title(b)
@@ -295,6 +322,10 @@ def apply(n, b):
         return cards(b, *card_list(b))
     if n == 0xED:
         return the_end(b)
+    if n == 0x19:
+        return last_card(b)
+    if n == 0xEF:
+        return songs(b)
     return 0x4000
 
 
@@ -306,4 +337,4 @@ def card_list(b):
     return zip(*out)
 
 
-PICTURES = [0x10, 0x20, 0x28, 0x29, 0xED]
+PICTURES = [0x10, 0x19, 0x20, 0x28, 0x29, 0xED, 0xEF]

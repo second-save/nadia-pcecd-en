@@ -1,6 +1,6 @@
 -- vdump.lua: warp.lua plus, at frame VD_AT (default 1200) and at each movie start ($4C45), OUT/v_<frame>.bin (VRAM) and
 -- p_<frame>.bin (palettes). Env: the options of warp.lua.
-dofile(os.getenv("PWD") .. "/tools/lua/warp.lua")
+dofile(os.getenv("PWD") .. "/tools/lua/" .. (os.getenv("BASE") or "warp") .. ".lua")
 local f, at, want = 0, tonumber(os.getenv("VD_AT") or "1200"), false
 local function dump()
   for n, t in pairs({ v = "pceVideoRam", p = "pcePaletteRam", s = "pceSpriteRam" }) do
