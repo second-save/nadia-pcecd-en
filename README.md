@@ -4,6 +4,17 @@ English fan translation of **Fushigi no Umi no Nadia: The Secret of Blue Water**
 Super CD-ROM²), the voiced adventure based on the anime series. One morning a strange island floats beside the one Nadia, Jean
 and their friends are stranded on. A girl named Physis lives there, and so does a man who wants the Blue Water.
 
+![Nadia in English](docs/media/nadia-en.gif)
+
+**[Download the patch](https://github.com/second-save/nadia-pcecd-en/releases/latest)**
+
+| | | |
+|---|---|---|
+| ![Title screen](docs/media/01_title.png) | ![Opening poem](docs/media/02_poem.png) | ![The island](docs/media/03_island.png) |
+| ![The ruins](docs/media/04_ruins.png) | ![Physis](docs/media/05_physis.png) | ![Goblin](docs/media/06_goblin.png) |
+| ![The village](docs/media/07_village.png) | ![The airship](docs/media/08_airship.png) | ![Quiz](docs/media/09_quiz.png) |
+| ![A quiz question](docs/media/10_question.png) | ![The Gratan](docs/media/11_gratan.png) | ![Staff roll](docs/media/12_staff_roll.png) |
+
 ## Translation status
 
 | Part | Status |
@@ -23,7 +34,7 @@ You need your own dump of the Japanese disc. The zip holds two patches; use the 
 | Your dump | File to patch | Patch |
 |---|---|---|
 | Redump: a `.cue` and nine `.bin` | `Fushigi no Umi no Nadia - The Secret of Blue Water (Japan) (Track 2).bin`, SHA-1 `8f36c46ac3efc0b46dc6f284a8032341f73784cc` | `nadia-en-track2.xdelta` |
-| One `.cue` and one `.bin` | the `.bin` | `nadia-en-single-bin.xdelta` |
+| One `.cue` and one `.bin` | the `.bin`, 545,151,264 bytes, SHA-1 `083758c931293810e4c07444a69551054d500233` | `nadia-en-single-bin.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or [xdelta3](https://github.com/jmacd/xdelta):
 
@@ -54,3 +65,5 @@ Needs Python 3 with Pillow and wla-dx (`wla-huc6280`, `wlalink`); xdelta3 for th
 
 Unofficial fan work, not affiliated with the game's owners. No game data is included; do not ask for ROMs or pre-patched
 images. Translated with AI assistance (Claude) and checked in the emulator. Code: MIT. Fonts: `docs/fonts.md`.
+
+If you enjoy it: [ko-fi.com/second_save](https://ko-fi.com/second_save)

@@ -13,6 +13,7 @@ Fresh translation from the Japanese. Start every session with `docs/status.md`. 
 - Contact sheet: `python3.14 $(python3 tools/skill.py)/scripts/sheet.py DIR --cols 6 --changed 0.01 --out F.png`
 - Script listing: `python3 tools/vm.py 10`; picture timeline: `tools/timeline.py`; Japanese left in a build: `python3 -X utf8 tools/left.py`
 - Release: `python3.14 -X utf8 tools/release.py 1.0` -> `dist/`
+- Media: `python3 -X utf8 tools/capture.py` (footage), then `python3.14 -X utf8 tools/trailer.py shots|gif|preview|trailer`
 
 ## Paths
 - `rom` -> the dump, never modified (`rom.sha1`); `work/t02.iso` = Track 2, 2048-byte sectors; `text/jp` (not in git) = extracted Japanese
