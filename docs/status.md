@@ -1,5 +1,5 @@
 # Status
-v1.0 package built: `dist/nadia-pcecd-en-v1.0.zip` (not published).
+v1.0 published 2026-12-30: https://github.com/second-save/nadia-pcecd-en. Trailer: `dist/nadia-pcecd-en-trailer.mp4`, YouTube text: `dist/youtube.txt` (upload by the user).
 Done: script, quiz, menus, save menus, staff roll, recaps, epilogue, postcards, picture lettering; tests; no Japanese left (`tools/left.py`).
 
 Tour done (random player from every scene: 1091 of 1157 texts seen; the rest are maze and look-around lines of chapter 11, plus a few in 13, 15, 16 and 17).
