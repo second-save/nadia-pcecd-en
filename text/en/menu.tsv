@@ -1,0 +1,150 @@
+# Menu words, by Japanese text (104 pixels at most); used wherever a module's own file has no line for the entry
+つかまる	Grab it
+まわり	Look around
+ガラスケース	Glass case
+キャビン	Cabin
+ギドドン退治後	After the battle
+ゲームに戻る	Resume game
+コンテナ	Containers
+コントロール	Control
+ゴブリン	Goblin
+セーブする	Save
+チェック	Check
+ビーム砲出現	Beam cannon rises
+ビーム砲発射	Beam cannon fires
+ペンチ	Pliers
+モンスター	Monster
+一階に戻る	Back to 1F
+下りる	Go down
+中に入る	Go in
+乗り移る	Climb aboard
+乗る	Get on
+仕掛ける	Plant it
+使う	Use
+倉庫	Warehouse
+倉庫２	Warehouse 2
+前を見る	Look ahead
+収容所	Prison
+収容所に向かう	Go to the prison
+収容所２	Prison 2
+収容所３＿２	Prison 3-2
+右の壁	Right wall
+右の部屋に入る	Room on the right
+地下一階に戻る	Back to B1
+地下一階に降りる	Down to B1
+地下二階に降りる	Down to B2
+基地	Base
+基地に近づく	Approach the base
+基地周辺のしげみ	Bushes by the base
+基地３	Base 3
+基地５	Base 5
+外	Outside
+外に出る	Go outside
+夜	Night
+家	House
+家２	House 2
+小屋に入る	Enter the hut
+川辺に出る	To the riverside
+川辺に向かう	To the riverside
+左の壁	Left wall
+左の部屋に入る	Room on the left
+広間に戻る	Back to the hall
+床の模様	Floor pattern
+後ろを見る	Look behind
+戦闘	Battle
+戻る	Go back
+手前の部屋	Near room
+投げられる二人	The throw
+抱き起こす	Help her up
+押す	Push
+指揮所	Command post
+指揮所の中	Command post inside
+撃つ	Fire
+操作する	Operate
+操車場	Tank yard
+最初から	From the start
+村	Village
+柱	Pillar
+正面の壁	Front wall
+正面の部屋に入る	Room straight ahead
+港１	Harbor 1
+港２	Harbor 2
+滝に向かう	To the waterfall
+狙いをつける	Take aim
+発電所	Power plant
+石畳に沿って進む	Follow the paving
+石碑	Monument
+移動	Move
+考える	Think
+聞く	Listen
+脱出する	Escape
+船内のゴブリン	Goblin on board
+船尾に向かう	Go aft
+船首に向かう	Go forward
+船首の部屋	Room at the bow
+草原に行く	To the meadow
+見る	Look
+記録室２	Records room 2
+話す	Talk
+起きる	Get up
+遺跡	Ruins
+遺跡入口から	From the ruins gate
+部屋の奥	Back of the room
+部屋の正面	Front of the room
+飛行船の中	Inside the airship
+Ｎｏ１から	From No. 1
+Ｎｏ３から	From No. 3
+Ｎｏ５から	From No. 5
+Ｎｏ６から	From No. 6
+Ｎｏ７から	From No. 7
+Ｎｏ８から	From No. 8
+終	End
+終了	Quit
+☆サウンドテスト	Sound test
+☆お葉書コーナー	Postcard corner
+☆エンディング	Ending
+☆裏あらすじ	The other recap
+ＡＤＰＣＭ	ADPCM
+リニアＰＣＭ	Linear PCM
+ＰＳＧ	PSG
+あらすじ	Recap
+パートＡ	Part A
+パートＢ	Part B
+パートＣ０	Part C0
+パートＣ１	Part C1
+パートＤ	Part D
+クイズ	Quiz
+ＰＬＡＹ	Play
+次ＰＬＡＹ	Play next
+前ＰＬＡＹ	Play previous
+オープニングテーマ	Opening theme
+アイキャッチ	Eyecatch
+バイバイ・ＢＷ	Bye-Bye Blue Water
+イントロ	Intro
+飛行機	Airplane
+タイトルＳＥ	Title sound
+次へ進む	Next
+十進む	Forward 10
+百進む	Forward 100
+前へ戻る	Previous
+十戻る	Back 10
+百戻る	Back 100
+再生	Play
+☆ＡＣＴ１	Act 1
+☆ＡＣＴ１＿２	Act 1-2
+☆ＡＣＴ２＿１	Act 2-1
+☆ＡＣＴ２＿２	Act 2-2
+☆ＡＣＴ２＿３	Act 2-3
+☆ＡＣＴ３＿１	Act 3-1
+☆ＡＣＴ３＿２	Act 3-2
+☆ＡＣＴ３＿３	Act 3-3
+☆ＡＣＴ４	Act 4
+ＱＵＩＺ１	Quiz 1
+ＱＵＩＺ２	Quiz 2
+ＱＵＩＺ３	Quiz 3
+ＱＵＩＺ４	Quiz 4
+ＱＵＩＺ５	Quiz 5
+ＱＵＩＺ６	Quiz 6
+ＱＵＩＺ＿Ｔ	Quiz T
+ＱＵＩＺ＿Ｅ	Quiz E
+ＱＵＩＺ０	Quiz 0
